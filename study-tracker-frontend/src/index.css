@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html, body, #root {
+    background: #0c0c0e;
+    color: #f0ede8;
+    min-height: 100vh;
+  }
+  body {
+    font-family: 'Syne', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #3a3a42; border-radius: 2px; }
+  input, textarea, button { font-family: inherit; }
+  input:focus, textarea:focus { outline: none; }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-md text-[13px] font-semibold transition-colors;
+  }
+  .btn-primary {
+    @apply bg-accent text-bg hover:bg-[#a5e050];
+  }
+  .btn-ghost {
+    @apply border border-border2 text-muted hover:border-text1 hover:text-text1;
+  }
+  .card {
+    @apply bg-surface border border-border1 rounded-[10px];
+  }
+  .card-hover {
+    @apply hover:border-border2 transition-colors;
+  }
+  .input-base {
+    @apply bg-surface2 border border-border1 rounded-md px-3 py-2 text-text1 text-sm focus:border-border2;
+  }
+}
